@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="A 100-day journey of faith, discipline, fitness, finances, and personal growth.">
+  <title>The Journey of Discipline</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">J<span>.</span></div>
+    <div><div class="eyebrow">100 DAYS OF DISCIPLINE</div><div class="brandname">THE JOURNEY OF DISCIPLINE</div></div>
+    <button class="icon-btn" id="exportBtn" aria-label="Export backup" title="Export backup">↗</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow gold">FAITH · FOCUS · CONSISTENCY</div>
+      <h1>Become who<br>you were <em>called</em><br>to be.</h1>
+      <p class="sub">One day at a time. One decision at a time. A disciplined life is built daily.</p>
+      <div class="hero-meta"><span id="todayDate"></span><span class="dot">•</span><span>YOUR NEXT CHAPTER</span></div>
+    </section>
+    <section class="progress-card">
+      <div class="progress-head"><div><div class="eyebrow">YOUR PROGRESS</div><div class="day-number" id="dayNumber">Starts Jan 1 <small>of 100</small></div></div><div class="percent" id="percent">0%</div></div>
+      <div class="track"><div id="progressFill"></div></div>
+      <div class="progress-foot"><span id="dayLabel">Challenge begins Jan 1, 2027</span><span>APRIL 10, 2027</span></div>
+    </section>
+    <nav class="tabs" aria-label="App sections">
+      <button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="faith">Faith</button><button class="tab" data-tab="growth">Growth</button><button class="tab" data-tab="budget">Budget</button>
+    </nav>
+    <section class="view active" id="view-today">
+      <div class="section-heading"><div><div class="eyebrow">DAILY COMMITMENTS</div><h2>Show up today.</h2></div><div class="count" id="habitCount">0 / 8</div></div>
+      <div class="habit-list" id="habitList"></div>
+      <div class="verse"><div class="quote-mark">“</div><p>Commit thy works unto the LORD, and thy thoughts shall be established.</p><strong>PROVERBS 16:3 · KJV</strong></div>
+      <div class="note">Progress over perfection. If a day is difficult, return to your commitments the next day. Keep moving forward.</div>
+    </section>
+    <section class="view" id="view-faith">
+      <div class="section-heading"><div><div class="eyebrow">SPIRIT FIRST</div><h2>Faith & reflection.</h2></div></div>
+      <div class="card"><div class="eyebrow gold">DAILY SCRIPTURE JOURNAL</div>
+        <label for="scripture">Scripture reading (KJV)</label><textarea id="scripture" rows="3" placeholder="Book, chapter, verse, and what stood out..."></textarea>
+        <label for="gratitude">What am I grateful for today?</label><textarea id="gratitude" rows="3" placeholder="Write your gratitude here..."></textarea>
+        <label for="reflection">Prayer / reflection</label><textarea id="reflection" rows="4" placeholder="Write your prayer or reflection..."></textarea>
+        <button class="primary" id="saveFaith">Save today's journal</button><p class="saved" id="faithSaved"></p>
+      </div>
+      <div class="card rhythm"><div class="eyebrow gold">MORNING RHYTHM</div><div><b>6:00 AM</b><span>Prayer · 30 minutes</span></div><div><b>Daily</b><span>KJV Bible reading</span></div><div><b>Evening</b><span>Reflection & prayer</span></div></div>
+    </section>
+    <section class="view" id="view-growth">
+      <div class="section-heading"><div><div class="eyebrow">BUILD WITH INTENTION</div><h2>Growth & purpose.</h2></div></div>
+      <div class="card">
+        <label for="workout">Workout / movement plan</label><textarea id="workout" rows="3" placeholder="What movement will I complete today?"></textarea>
+        <label for="mealPrep">Meals / preparation</label><textarea id="mealPrep" rows="3" placeholder="Plan breakfast, lunch, and dinner..."></textarea>
+        <label for="personalGrowth">Learning, education & personal growth</label><textarea id="personalGrowth" rows="4" placeholder="What will I learn, read, or accomplish today?"></textarea>
+        <button class="primary" id="saveGrowth">Save growth notes</button><p class="saved" id="growthSaved"></p>
+      </div>
+      <div class="note">Keep your commitments realistic, protect recovery, and build consistency through small actions repeated daily.</div>
+    </section>
+    <section class="view" id="view-budget">
+      <div class="section-heading"><div><div class="eyebrow">INTENTIONAL STEWARDSHIP</div><h2>Weekly grocery budget.</h2></div></div>
+      <div class="budget-card"><div class="eyebrow">WEEKLY LIMIT</div><div class="budget-amount">$100.00 <small>per week</small></div><div class="track"><div id="budgetFill"></div></div><div class="budget-foot"><span id="spent">$0.00</span><span id="remaining">$100.00 remaining</span></div><div class="eyebrow" id="weekRange" style="margin-top:12px">THIS WEEK</div></div>
+      <div class="card"><div class="eyebrow gold">RECORD A PURCHASE</div>
+        <label for="expenseTitle">What did you purchase?</label><input id="expenseTitle" placeholder="Groceries or item">
+        <div class="two-col"><div><label for="expenseAmount">Amount ($)</label><input id="expenseAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div><div><label for="expenseCategory">Category</label><select id="expenseCategory"><option>Groceries</option><option>Household</option><option>Other</option></select></div></div>
+        <button class="primary" id="addExpense">Add purchase</button>
+      </div>
+      <div class="section-heading small-heading"><div><div class="eyebrow">YOUR RECORD</div><h2>Recent spending.</h2></div></div><div class="expense-list" id="expenseList"><div class="empty">No purchases recorded yet.</div></div>
+      <div class="settings-row"><button class="text-btn" id="backupBtn">Export backup</button><button class="text-btn" id="importBtn">Import backup</button><button class="text-btn" id="resetDayBtn">Reset today's checkmarks</button><input id="importFile" type="file" accept="application/json" hidden></div>
+      <div class="note">Your entries are saved on this device. Export a backup regularly so you can keep a copy of your progress.</div>
+    </section>
+  </main>
+  <footer>THE JOURNEY OF DISCIPLINE <span>✦</span> 2027</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
